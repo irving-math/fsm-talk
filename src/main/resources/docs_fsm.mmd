@@ -1,0 +1,29 @@
+%% Diagrama de estados v3, plano (sin sub-grafos)
+stateDiagram-v2
+    [*] --> CheckAge
+
+    %% El 'choice' inicial divide el flujo
+    state CheckAge <<choice>>
+    CheckAge --> AwaitingIneFront : [age >= 18]
+    CheckAge --> AwaitingCurp     : [age < 18]
+
+    %% --- Flujo de Adulto ---
+    AwaitingIneFront : Esperando INE Frontal
+    AwaitingIneFront --> AwaitingIneBack : Doc subido
+
+    AwaitingIneBack : Esperando INE Trasera
+    AwaitingIneBack --> AwaitingIncomeProof : Doc subido
+
+    AwaitingIncomeProof : Esperando Comp. Ingresos
+    AwaitingIncomeProof --> AwaitingAddressProof : Doc subido
+
+    AwaitingAddressProof : Esperando Comp. Domicilio
+    AwaitingAddressProof --> Complete : Doc subido
+
+    %% --- Flujo de Menor ---
+    AwaitingCurp : Esperando CURP
+    AwaitingCurp --> AwaitingAddressProof : Doc subido
+
+    %% --- Estado Final ---
+    Complete : Documentación Completa
+    Complete --> [*]
